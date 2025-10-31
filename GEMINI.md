@@ -83,3 +83,7 @@ The frontend development server will run on the default Vite port (usually 5173)
 *   Use feature branches for all new development.
 *   Commit messages should be clear and follow conventional commit standards (e.g., `feat:`, `fix:`, `docs:`).
 *   Pull requests should be used to merge changes into the main branch.
+
+## Progress Tracking
+
+The `PROGRESS.md` file is used to track the project's progress against the `development-plan.md`. It is structured as a checklist, with each phase of the development plan broken down into tasks and a corresponding set of tests. All tests for a given phase must pass before development on the next phase begins.

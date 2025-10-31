@@ -102,6 +102,11 @@ See [architecture-decision.md](./architecture-decision.md) for detailed comparis
 
 - **[CLAUDE.md](./CLAUDE.md)** - Project overview and guidance for Claude Code
 
+### 📈 Project Tracking
+
+- **[PROGRESS.md](./PROGRESS.md)** - Detailed checklist for tracking development progress against the plan.
+- **[GEMINI.md](./GEMINI.md)** - AI-readable project context and conventions for the Gemini agent.
+
 ---
 
 ## Project Structure (Planned)

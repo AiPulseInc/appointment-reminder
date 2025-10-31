@@ -19,11 +19,13 @@
 
 ## Documentation Inventory
 
-### 📋 Core Documentation (11 files)
+### 📋 Core Documentation (13 files)
 
 | File | Size | Purpose | Status |
 |------|------|---------|--------|
 | **README.md** | 10 KB | Project overview and quick start | ✅ Complete |
+| **GEMINI.md** | ~2 KB | AI-readable project context | ✅ Complete |
+| **PROGRESS.md** | ~5 KB | Development progress tracker | ✅ In Progress |
 | **CLAUDE.md** | 6.9 KB | Guidance for Claude Code | ✅ Complete |
 | **SESSION_LOG.md** | 11 KB | Session history and tracking | ✅ Complete |
 | **NEXT_SESSION.md** | 17 KB | Phase 0 implementation guide | ✅ Complete |
@@ -35,7 +37,7 @@
 | **smsapi-api.md** | 13 KB | Complete SMSAPI API reference | ✅ Complete |
 | **SMSAPI.postman_collection.json** | 6.5 KB | Postman API testing collection | ✅ Complete |
 
-**Total**: 111.9 KB of comprehensive documentation
+**Total**: ~118.9 KB of comprehensive documentation
 
 ---
 
