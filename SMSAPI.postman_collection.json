@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "SMSAPI",
+    "_postman_id": "f37b5a12-7a3c-4a4a-8b6d-3d8b91572b2a",
+    "description": "Postman collection for SMSAPI REST endpoints (https://api.smsapi.pl)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "OAuth2 – Get Access Code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "https://ssl.smsapi.pl/oauth/access?client_id={{client_id}}&redirect_uri={{redirect_uri}}&scope=sms",
+              "protocol": "https",
+              "host": ["ssl", "smsapi", "pl"],
+              "path": ["oauth", "access"],
+              "query": [
+                { "key": "client_id", "value": "{{client_id}}" },
+                { "key": "redirect_uri", "value": "{{redirect_uri}}" },
+                { "key": "scope", "value": "sms" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OAuth2 – Exchange Code for Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "client_id", "value": "{{client_id}}" },
+                { "key": "client_secret", "value": "{{client_secret}}" },
+                { "key": "code", "value": "{{auth_code}}" },
+                { "key": "grant_type", "value": "authorization_code" },
+                { "key": "redirect_uri", "value": "{{redirect_uri}}" }
+              ]
+            },
+            "url": "https://api.smsapi.pl/oauth/token"
+          },
+          "response": []
+        },
+        {
+          "name": "OAuth2 – Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "client_id", "value": "{{client_id}}" },
+                { "key": "client_secret", "value": "{{client_secret}}" },
+                { "key": "refresh_token", "value": "{{refresh_token}}" },
+                { "key": "grant_type", "value": "refresh_token" }
+              ]
+            },
+            "url": "https://api.smsapi.pl/oauth/token"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SMS",
+      "item": [
+        {
+          "name": "Send SMS",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "to", "value": "{{recipient}}" },
+                { "key": "from", "value": "{{sender}}" },
+                { "key": "message", "value": "Hello from SMSAPI via Postman!" },
+                { "key": "encoding", "value": "utf-8" },
+                { "key": "fast", "value": "1" }
+              ]
+            },
+            "url": "https://api.smsapi.pl/sms.do"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sender Names",
+      "item": [
+        {
+          "name": "Add Sender Name",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "sender", "value": "{{new_sender}}" }
+              ]
+            },
+            "url": "https://api.smsapi.pl/sms/sendernames"
+          }
+        },
+        {
+          "name": "Get Sender Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "https://api.smsapi.pl/sms/sendernames/{{sender}}"
+          }
+        },
+        {
+          "name": "List All Senders",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "https://api.smsapi.pl/sms/sendernames"
+          }
+        },
+        {
+          "name": "Set Default Sender",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "https://api.smsapi.pl/sms/sendernames/{{sender}}/commands/make_default"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MFA",
+      "item": [
+        {
+          "name": "Generate MFA Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_number\": \"{{recipient}}\",\n  \"from\": \"{{sender}}\",\n  \"content\": \"Twój kod: [%code%]\",\n  \"fast\": \"1\"\n}"
+            },
+            "url": "https://api.smsapi.pl/mfa/codes"
+          }
+        },
+        {
+          "name": "Verify MFA Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_number\": \"{{recipient}}\",\n  \"code\": \"{{mfa_code}}\"\n}"
+            },
+            "url": "https://api.smsapi.pl/mfa/codes/verifications"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "client_id", "value": "" },
+    { "key": "client_secret", "value": "" },
+    { "key": "redirect_uri", "value": "" },
+    { "key": "auth_code", "value": "" },
+    { "key": "access_token", "value": "" },
+    { "key": "refresh_token", "value": "" },
+    { "key": "recipient", "value": "48500500500" },
+    { "key": "sender", "value": "Test" },
+    { "key": "new_sender", "value": "NowySender" },
+    { "key": "mfa_code", "value": "" }
+  ]
+}
